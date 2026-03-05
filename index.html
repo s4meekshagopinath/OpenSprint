@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Star Button</title>
+<style>
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:black;
+  overflow:hidden;
+}
+
+button{
+  padding:15px 25px;
+  font-size:18px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.star{
+  position:absolute;
+  color:white;
+  animation:float 2s linear forwards;
+}
+
+@keyframes float{
+  from{transform:translateY(0); opacity:1;}
+  to{transform:translateY(-200px); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<button onclick="createStar()">Click Me ✨</button>
+
+<script>
+function createStar(){
+  const star = document.createElement("div");
+  star.innerHTML = "⭐";
+  star.classList.add("star");
+
+  star.style.left = Math.random()*window.innerWidth + "px";
+  star.style.top = window.innerHeight + "px";
+
+  document.body.appendChild(star);
+
+  setTimeout(()=>star.remove(),2000);
+}
+</script>
+
+</body>
+</html>
